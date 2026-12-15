@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `game-project` 프로필에 lefthook 스켈레톤 추가: `lefthook.yml`, `scripts/check-{branch,commit-msg,docs-structure}.sh`. 훅은 Conventional Commits 형식, main 직접 push 차단, 브랜치명 규칙, `skit.py check`(키트가 없으면 건너뜀)를 검사한다. `CONTRIBUTING.md`에 §0 훅 설정 안내를 추가.
 - 공개 마켓플레이스 등록(`.claude-plugin/marketplace.json`): `claude plugin marketplace add jh3779/project-structure-kit`.
 - 프로필 `game-project` 추가: 실제 게임 프로젝트 저장소의 `docs/` 구조에서 추출한 게임 프로젝트 문서·협업 구조(번호 폴더 00~07·TEAM·99_archive, `docs/README.md`·`07_art/README.md`·`CONTRIBUTING.md`·역할별 PR 템플릿 스켈레톤, 문서 유형 7종).
 - 경로 자리표시자 `{date}` 추가(`add-doc`은 작성일로 채우고, `check`는 `YYYY-MM-DD`로 매칭). 기존 프로필 동작은 그대로.

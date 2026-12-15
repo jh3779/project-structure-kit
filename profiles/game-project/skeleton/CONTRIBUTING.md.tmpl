@@ -2,6 +2,24 @@
 
 > 초기 생성: {{date}} | 프로필: game-project. 프로젝트에 맞게 고친다.
 
+## 0. Git Hooks 설정 (최초 1회)
+
+브랜치명·커밋 형식·docs 구조를 push/commit 때 자동 검사한다(`lefthook.yml`).
+
+1. lefthook 설치: `brew install lefthook` (macOS) / `scoop install lefthook` (Windows)
+2. 저장소에서 1회: `lefthook install`
+3. docs 구조 점검은 project-structure-kit이 있을 때만 돈다(없으면 건너뜀). 설치: `claude plugin marketplace add jh3779/project-structure-kit`, `claude plugin install project-structure-kit@project-structure-kit`
+
+| 검사 | 시점 | 파일 |
+| --- | --- | --- |
+| Conventional Commits 형식 | commit-msg | `scripts/check-commit-msg.sh` |
+| `main` 직접 push 차단 · 브랜치명 규칙 | pre-push | `scripts/check-branch.sh` |
+| docs 구조 점검(`skit.py check`) | pre-push | `scripts/check-docs-structure.sh` |
+
+- 저장소의 **첫 push는 `main`이라 01 검사에 걸린다.** 첫 push만 `LEFTHOOK_EXCLUDE=01-no-direct-main-push,02-branch-name-check git push -u origin main` 으로 보내고, 이후엔 브랜치로 작업한다.
+- 훅은 로컬에서만 돈다. `--no-verify`나 훅 미설치 환경은 막지 못하므로, 서버 측 검사(CI)로도 같은 규칙을 걸어 두는 것을 권장한다.
+- 허용 type 목록은 `check-branch.sh`와 `check-commit-msg.sh` 두 곳에 있다. 바꾸면 둘을 함께 고친다.
+
 ## 1. 목적
 - 코드/에셋/문서 변경의 품질 기준을 통일합니다.
 - 기능 추가와 문서 동기화를 같은 단위로 관리합니다.
@@ -16,7 +34,7 @@
 
 ### 3.1 브랜치
 - 형식: `<type>/<topic>` (type 예: `feat`, `fix`, `test`, `refactor`, `docs`, `research`, `data`, `chore`, `remove`, `art`)
-- `main`으로 직접 push 금지
+- `main`으로 직접 push 금지 (훅이 차단 — §0)
 
 ### 3.2 커밋 메시지
 - 형식: `<type>[(scope)][!]: 한 줄 요약` (Conventional Commits, 한글 메시지 허용)

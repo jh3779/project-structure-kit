@@ -1,0 +1,29 @@
+# lefthook.yml — 클라이언트 측 git hook 설정 (프로필 game-project)
+#
+# 설치:
+#   1. lefthook 설치: brew install lefthook (macOS) / scoop install lefthook (Windows)
+#   2. 저장소에서 1회: lefthook install
+#
+# 검증되는 항목:
+#   - commit-msg: Conventional Commits 형식
+#   - pre-push (값싼 것부터 순서대로, 앞이 실패하면 뒤는 시작하지 않음):
+#       01 main 직접 push 차단 / 02 브랜치명 규칙 / 03 docs 구조 점검(project-structure-kit)
+#
+# 우회: LEFTHOOK_EXCLUDE=03-docs-structure git push   (건너뛴 검사는 PR 본문에 이유를 적는다)
+#
+# NOTE: 인라인 multi-line 스크립트는 Git Bash on Windows에서 lefthook이 큰따옴표/백슬래시를
+# 망가뜨리는 문제가 있어, 모든 검증 로직은 scripts/ 아래 파일로 두고 한 줄로 호출한다.
+pre-push:
+  piped: true
+  commands:
+    01-no-direct-main-push:
+      run: bash scripts/check-branch.sh no-main-push
+    02-branch-name-check:
+      run: bash scripts/check-branch.sh name
+    03-docs-structure:
+      run: bash scripts/check-docs-structure.sh
+
+commit-msg:
+  commands:
+    conventional-commits:
+      run: bash scripts/check-commit-msg.sh {1}

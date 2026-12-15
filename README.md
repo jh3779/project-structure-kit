@@ -49,7 +49,7 @@ profiles/<name>/
 내장:
 
 - **research-vault** — 연구 지식 저장소(00~11 폴더). 문서 유형: `tech`, `prior-art`, `idea`, `experiment`, `decision`, `topic`, `proposal`, `cost`, `datafit`.
-- **game-project** — 게임 프로젝트 문서·협업 구조(실제 게임 프로젝트 저장소의 `docs/` 구조에서 추출). `docs/00_project-overview`~`07_art`·`TEAM`·`99_archive/{notion-originals,deprecated}`, `docs/README.md`(폴더 목적·읽기 순서·파일명 불변·우선순위 틀), `07_art/` 색인, `CONTRIBUTING.md`, 역할별 PR 템플릿(developer/designer). 문서 유형: `canonical`, `tech-design`, `system-design`, `ui-spec`, `handoff`, `meeting`, `qa-plan`. 엔진 코드 폴더와 `.agent/`는 만들지 않는다(`.agent/`는 toolbelt의 `handoff init`). 필수 섹션은 원본 프로젝트 문서에서 실제로 공통이던 `문서 정보` 하나뿐이다.
+- **game-project** — 게임 프로젝트 문서·협업 구조(실제 게임 프로젝트 저장소의 `docs/` 구조에서 추출). `docs/00_project-overview`~`07_art`·`TEAM`·`99_archive/{notion-originals,deprecated}`, `docs/README.md`(폴더 목적·읽기 순서·파일명 불변·우선순위 틀), `07_art/` 색인, `CONTRIBUTING.md`, 역할별 PR 템플릿(developer/designer), lefthook 훅(`commit-msg` 형식 검사 · `pre-push` main 직접 push 차단·브랜치명·`skit.py check`; 키트가 없으면 점검만 건너뜀). 문서 유형: `canonical`, `tech-design`, `system-design`, `ui-spec`, `handoff`, `meeting`, `qa-plan`. 엔진 코드 폴더와 `.agent/`는 만들지 않는다(`.agent/`는 toolbelt의 `handoff init`). 필수 섹션은 원본 프로젝트 문서에서 실제로 공통이던 `문서 정보` 하나뿐이다.
 
 ## 프로젝트별 설정 (`.structure.json`)
 
