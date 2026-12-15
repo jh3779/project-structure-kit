@@ -1,0 +1,10 @@
+{
+  "name": "project-structure-kit",
+  "description": "프로필 기반 프로젝트 구조·문서 템플릿 생성/검증과, 연구 vault용 출처 등록·재확인 탐지·API 가격 스냅샷·비용 계산 도구.",
+  "version": "0.3.1",
+  "author": {
+    "name": "jh3779"
+  },
+  "license": "MIT",
+  "keywords": ["scaffold", "templates", "project-structure", "profiles"]
+}

@@ -1,0 +1,108 @@
+{
+  "name": "research-vault",
+  "description": "연구 지식 저장소(실제 연구 저장소 구조에서 추출). 기술 카드·주제·기획서·비용 스냅샷과 증거 라벨 규칙 파일을 포함한다.",
+  "dirs": [
+    "00_protocol",
+    "01_technology",
+    "02_prior_art",
+    "03_ideas",
+    "04_validation",
+    "05_templates",
+    "06_sources",
+    "07_decisions",
+    "08_topics",
+    "09_proposals",
+    "10_costs",
+    "11_datasources"
+  ],
+  "required_files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "00_protocol/RESEARCH_RULES.md",
+    "06_sources/SOURCES.md",
+    "06_sources/references.csv",
+    "06_sources/references.bib",
+    "10_costs/PRICING.csv",
+    "11_datasources/DATASOURCES.csv"
+  ],
+  "templates_dir": "05_templates",
+  "slug_case": "upper_snake",
+  "sources": {
+    "index": "06_sources/SOURCES.md",
+    "csv": "06_sources/references.csv",
+    "bib": "06_sources/references.bib"
+  },
+  "source_types": [
+    "PEER_REVIEWED",
+    "PREPRINT",
+    "OFFICIAL_DOC",
+    "VENDOR_CLAIM",
+    "OFFICIAL_NEWS",
+    "REPOSITORY"
+  ],
+  "volatile_source_types": [
+    "OFFICIAL_DOC",
+    "VENDOR_CLAIM",
+    "OFFICIAL_NEWS",
+    "REPOSITORY"
+  ],
+  "costs": {
+    "pricing_csv": "10_costs/PRICING.csv"
+  },
+  "recheck_days": {
+    "sources": 90,
+    "pricing": 30,
+    "datasources": 90
+  },
+  "doc_types": {
+    "tech": {
+      "template": "tech.md",
+      "path": "01_technology/{slug}.md",
+      "require_date": true
+    },
+    "prior-art": {
+      "template": "prior-art.md",
+      "path": "02_prior_art/{slug}.md",
+      "require_date": true
+    },
+    "idea": {
+      "template": "idea.md",
+      "path": "03_ideas/IDEA-{nnn}_{slug}.md",
+      "id": "IDEA-{nnn}"
+    },
+    "experiment": {
+      "template": "experiment.md",
+      "path": "04_validation/EXPERIMENT-{nnn}.md",
+      "id": "EXPERIMENT-{nnn}"
+    },
+    "decision": {
+      "template": "decision.md",
+      "path": "07_decisions/ADR-{nnnn}.md",
+      "id": "ADR-{nnnn}"
+    },
+    "topic": {
+      "template": "topic.md",
+      "path": "08_topics/TOPIC-{nnn}_{slug}.md",
+      "id": "TOPIC-{nnn}"
+    },
+    "proposal": {
+      "template": "proposal.md",
+      "path": "09_proposals/PROPOSAL-{nnn}_{slug}.md",
+      "id": "PROPOSAL-{nnn}"
+    },
+    "cost": {
+      "template": "cost.md",
+      "path": "10_costs/COST-{nnn}_{slug}.md",
+      "id": "COST-{nnn}"
+    },
+    "datafit": {
+      "template": "datafit.md",
+      "path": "11_datasources/FIT-{nnn}_{slug}.md",
+      "id": "FIT-{nnn}",
+      "require_date": true
+    }
+  },
+  "datasources": {
+    "csv": "11_datasources/DATASOURCES.csv"
+  }
+}

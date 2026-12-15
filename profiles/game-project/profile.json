@@ -1,0 +1,64 @@
+{
+  "name": "game-project",
+  "description": "게임 프로젝트 문서·협업 구조(실제 게임 프로젝트 저장소의 docs 구조에서 추출). docs/00~07·99 번호 폴더, 잠금 문서(01_canonical), 우선순위·읽기 순서 README, 아트 문서 색인, CONTRIBUTING, 역할별 PR 템플릿. 엔진 코드 폴더·.agent/는 포함하지 않는다.",
+  "dirs": [
+    "docs/00_project-overview",
+    "docs/01_canonical",
+    "docs/02_technical-design",
+    "docs/03_gameplay-systems",
+    "docs/04_ui-ux",
+    "docs/05_execution",
+    "docs/06_qa-release",
+    "docs/07_art",
+    "docs/07_art/guides",
+    "docs/07_art/characters",
+    "docs/07_art/weapons",
+    "docs/07_art/ui",
+    "docs/07_art/environment",
+    "docs/07_art/3d-pipeline",
+    "docs/07_art/scene-review",
+    "docs/99_archive",
+    "docs/99_archive/deprecated",
+    "docs/99_archive/notion-originals",
+    "docs/TEAM"
+  ],
+  "required_files": [
+    "README.md",
+    "CONTRIBUTING.md",
+    "docs/README.md",
+    "docs/07_art/README.md",
+    ".github/PULL_REQUEST_TEMPLATE/developer.md",
+    ".github/PULL_REQUEST_TEMPLATE/designer.md"
+  ],
+  "slug_case": "upper_snake",
+  "doc_types": {
+    "canonical": {
+      "template": "canonical.md",
+      "path": "docs/01_canonical/{slug}.md"
+    },
+    "tech-design": {
+      "template": "tech-design.md",
+      "path": "docs/02_technical-design/{slug}.md"
+    },
+    "system-design": {
+      "template": "system-design.md",
+      "path": "docs/03_gameplay-systems/{slug}.md"
+    },
+    "ui-spec": {
+      "template": "ui-spec.md",
+      "path": "docs/04_ui-ux/{slug}.md"
+    },
+    "handoff": {
+      "template": "handoff.md",
+      "path": "docs/05_execution/{slug}_HANDOFF_{date}.md"
+    },
+    "meeting": {
+      "template": "meeting.md",
+      "path": "docs/05_execution/MEETING_MINUTES_{date}_{slug}.md"
+    },
+    "qa-plan": {
+      "template": "qa-plan.md",
+      "path": "docs/06_qa-release/QA_{slug}.md"
+    }
+  }
+}
