@@ -1,0 +1,14 @@
+{
+  "name": "project-structure-kit",
+  "description": "project-structure-kit 공개 마켓플레이스",
+  "owner": {
+    "name": "jh3779"
+  },
+  "plugins": [
+    {
+      "name": "project-structure-kit",
+      "source": "./",
+      "description": "프로필 기반 프로젝트 폴더 구조·문서 템플릿 생성/검증 (research-vault, game-project 프로필)"
+    }
+  ]
+}

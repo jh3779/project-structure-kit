@@ -2,6 +2,13 @@
 
 프로필 단위로 프로젝트 폴더 구조·스켈레톤·문서 템플릿을 만들고, 번호를 붙여 문서를 추가하고, 구조 준수 여부를 점검하는 Claude Code 플러그인. 연구 지식 저장소(vault)를 위한 **출처 등록·재확인 탐지·API 가격 스냅샷·비용 계산** 도구와 조사 절차 스킬도 포함한다. 지식(연구 내용) 자체는 담지 않는다 — 구조와 도구만 담는다.
 
+## 설치
+
+```bash
+claude plugin marketplace add jh3779/project-structure-kit
+claude plugin install project-structure-kit@project-structure-kit
+```
+
 ## 사용 (로컬)
 
 ```bash
@@ -10,7 +17,6 @@ claude --plugin-dir ./project-structure-kit   # 세션 단위로 로드
 claude plugin validate ./project-structure-kit
 ```
 
-마켓플레이스 등록은 아직 하지 않았다(범위 밖).
 
 ## 스킬
 
